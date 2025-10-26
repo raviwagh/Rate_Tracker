@@ -1,0 +1,123 @@
+2025-10-25 10:41:27,144 - INFO - rate_tracker.ui.app - Created tab: Rate Entry
+2025-10-25 10:44:07,594 - INFO - rate_tracker.ui.app - Created tab: Rate Entry
+2025-10-25 10:44:13,517 - INFO - rate_tracker.ui.app - Created tab: Rate History
+2025-10-25 10:44:17,113 - INFO - rate_tracker.ui.app - Created tab: Batch Inventory
+2025-10-25 10:44:18,908 - INFO - rate_tracker.ui.app - Created tab: Data Analysis
+2025-10-25 10:44:20,896 - INFO - rate_tracker.ui.app - Created tab: Product & List Management
+2025-10-25 10:44:23,761 - INFO - rate_tracker.ui.app - Created tab: Tally Stock
+2025-10-25 10:45:09,635 - INFO - rate_tracker.ui.app - Created tab: Rate Entry
+2025-10-25 10:45:11,255 - INFO - rate_tracker.ui.app - Created tab: Data Analysis
+2025-10-25 10:45:16,207 - INFO - rate_tracker.ui.app - Created tab: Batch Inventory
+2025-10-25 10:45:18,462 - INFO - rate_tracker.ui.app - Created tab: Rate History
+2025-10-25 10:45:22,789 - INFO - rate_tracker.ui.app - Created tab: Product & List Management
+2025-10-26 09:04:02,114 - INFO - rate_tracker.ui.app - Created tab: Rate Entry
+2025-10-26 09:04:20,894 - ERROR - rate_tracker.datastore - df_from_query failed for query: SELECT Record_ID FROM history
+Traceback (most recent call last):
+  File "C:\Users\Admin\Downloads\files\rate_tracker\datastore.py", line 150, in df_from_query
+    df = pd.read_sql_query(query, self.conn, params=params)
+  File "C:\Users\Admin\AppData\Roaming\Python\Python314\site-packages\pandas\io\sql.py", line 528, in read_sql_query
+    return pandas_sql.read_query(
+           ~~~~~~~~~~~~~~~~~~~~~^
+        sql,
+        ^^^^
+    ...<6 lines>...
+        dtype_backend=dtype_backend,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Admin\AppData\Roaming\Python\Python314\site-packages\pandas\io\sql.py", line 2728, in read_query
+    cursor = self.execute(sql, params)
+  File "C:\Users\Admin\AppData\Roaming\Python\Python314\site-packages\pandas\io\sql.py", line 2662, in execute
+    cur = self.con.cursor()
+sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was created in thread id 12352 and this is thread id 2792.
+2025-10-26 09:04:20,996 - ERROR - rate_tracker.datastore - Failed to import Rate_History sheet.
+Traceback (most recent call last):
+  File "C:\Users\Admin\Downloads\files\rate_tracker\datastore.py", line 583, in import_from_excel
+    added = self.append_history_records(df_hist[cols])
+  File "C:\Users\Admin\Downloads\files\rate_tracker\datastore.py", line 216, in append_history_records
+    cur = self.conn.cursor()
+sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was created in thread id 12352 and this is thread id 2792.
+2025-10-26 09:04:21,040 - ERROR - rate_tracker.datastore - df_from_query failed for query: SELECT Batch_ID, SKU FROM batches
+Traceback (most recent call last):
+  File "C:\Users\Admin\Downloads\files\rate_tracker\datastore.py", line 150, in df_from_query
+    df = pd.read_sql_query(query, self.conn, params=params)
+  File "C:\Users\Admin\AppData\Roaming\Python\Python314\site-packages\pandas\io\sql.py", line 528, in read_sql_query
+    return pandas_sql.read_query(
+           ~~~~~~~~~~~~~~~~~~~~~^
+        sql,
+        ^^^^
+    ...<6 lines>...
+        dtype_backend=dtype_backend,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Admin\AppData\Roaming\Python\Python314\site-packages\pandas\io\sql.py", line 2728, in read_query
+    cursor = self.execute(sql, params)
+  File "C:\Users\Admin\AppData\Roaming\Python\Python314\site-packages\pandas\io\sql.py", line 2662, in execute
+    cur = self.con.cursor()
+sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was created in thread id 12352 and this is thread id 2792.
+2025-10-26 09:04:21,044 - ERROR - rate_tracker.datastore - Failed to import Batch_Inventory sheet.
+Traceback (most recent call last):
+  File "C:\Users\Admin\Downloads\files\rate_tracker\datastore.py", line 604, in import_from_excel
+    added_batches = self.append_batches_unique(df_batch[['Batch_ID', 'SKU', 'Quantity', 'EXP_DATE', 'Note', 'Nill_As_Per_Store', 'Excess_Sale_In_Tally']])
+  File "C:\Users\Admin\Downloads\files\rate_tracker\datastore.py", line 386, in append_batches_unique
+    cur = self.conn.cursor()
+sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was created in thread id 12352 and this is thread id 2792.
+2025-10-26 09:04:21,049 - ERROR - rate_tracker.datastore - Failed to import Tally_Stock sheet.
+Traceback (most recent call last):
+  File "C:\Users\Admin\Downloads\files\rate_tracker\datastore.py", line 620, in import_from_excel
+    self.save_tally_stock_df(df_tally[['SKU', 'Available_Stock', 'Note']])
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\files\rate_tracker\datastore.py", line 458, in save_tally_stock_df
+    cur = self.conn.cursor()
+sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was created in thread id 12352 and this is thread id 2792.
+2025-10-26 09:04:21,053 - ERROR - rate_tracker.datastore - df_from_query failed for query: SELECT * FROM products
+Traceback (most recent call last):
+  File "C:\Users\Admin\Downloads\files\rate_tracker\datastore.py", line 150, in df_from_query
+    df = pd.read_sql_query(query, self.conn, params=params)
+  File "C:\Users\Admin\AppData\Roaming\Python\Python314\site-packages\pandas\io\sql.py", line 528, in read_sql_query
+    return pandas_sql.read_query(
+           ~~~~~~~~~~~~~~~~~~~~~^
+        sql,
+        ^^^^
+    ...<6 lines>...
+        dtype_backend=dtype_backend,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Admin\AppData\Roaming\Python\Python314\site-packages\pandas\io\sql.py", line 2728, in read_query
+    cursor = self.execute(sql, params)
+  File "C:\Users\Admin\AppData\Roaming\Python\Python314\site-packages\pandas\io\sql.py", line 2662, in execute
+    cur = self.con.cursor()
+sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was created in thread id 12352 and this is thread id 2792.
+2025-10-26 09:04:21,054 - ERROR - rate_tracker.datastore - Failed to import Product_List sheet.
+Traceback (most recent call last):
+  File "C:\Users\Admin\Downloads\files\rate_tracker\datastore.py", line 634, in import_from_excel
+    merged_prod = pd.concat([current_prod[~current_prod['SKU'].isin(df_prod['SKU'])], df_prod[['SKU', 'Category', 'Company']]])
+                                           ~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Admin\AppData\Roaming\Python\Python314\site-packages\pandas\core\frame.py", line 4113, in __getitem__
+    indexer = self.columns.get_loc(key)
+  File "C:\Users\Admin\AppData\Roaming\Python\Python314\site-packages\pandas\core\indexes\range.py", line 417, in get_loc
+    raise KeyError(key)
+KeyError: 'SKU'
+2025-10-26 09:04:21,252 - ERROR - rate_tracker.datastore - Failed to import Category_List sheet.
+Traceback (most recent call last):
+  File "C:\Users\Admin\Downloads\files\rate_tracker\datastore.py", line 649, in import_from_excel
+    self.save_list('categories', 'Category', cats)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\files\rate_tracker\datastore.py", line 302, in save_list
+    cur = self.conn.cursor()
+sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was created in thread id 12352 and this is thread id 2792.
+2025-10-26 09:04:21,256 - ERROR - rate_tracker.datastore - Failed to import Company_List sheet.
+Traceback (most recent call last):
+  File "C:\Users\Admin\Downloads\files\rate_tracker\datastore.py", line 660, in import_from_excel
+    self.save_list('companies', 'Company', comps)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\files\rate_tracker\datastore.py", line 302, in save_list
+    cur = self.conn.cursor()
+sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was created in thread id 12352 and this is thread id 2792.
+2025-10-26 09:04:21,411 - INFO - rate_tracker.ui.app - Created tab: Rate History
+2025-10-26 09:04:21,801 - INFO - rate_tracker.ui.app - Created tab: Batch Inventory
+2025-10-26 09:04:22,005 - INFO - rate_tracker.ui.app - Created tab: Data Analysis
+2025-10-26 09:04:22,046 - INFO - rate_tracker.ui.app - Created tab: Product & List Management
+2025-10-26 09:04:22,137 - INFO - rate_tracker.ui.app - Created tab: Tally Stock
